@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Garnethill Park Care Loop — Quick Action</title>
+  <style>
+    :root{
+      --green:#1f6b5a;
+      --bg:#f6f3ea;
+      --ink:#1b1b1b;
+      --muted:#5b5b5b;
+      --card:#ffffff;
+      --line:#e6e0d2;
+      --accent:#0f4f42;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:var(--bg);
+    }
+    header{
+      background:var(--green);
+      color:#fff;
+      padding:18px 16px;
+    }
+    header h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    header p{
+      margin:6px 0 0 0;
+      font-size:13px;
+      opacity:.9;
+    }
+    main{
+      max-width:560px;
+      margin:0 auto;
+      padding:16px;
+    }
+    .lead{
+      margin:8px 0 14px 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+      margin:12px 0 14px;
+    }
+    .choice{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 12px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      cursor:pointer;
+      transition:transform .05s ease, border-color .15s ease;
+    }
+    .choice:hover{border-color:#d8cfbe}
+    .choice:active{transform:scale(.995)}
+    .badge{
+      min-width:54px;
+      text-align:center;
+      border-radius:10px;
+      padding:8px 8px;
+      font-weight:700;
+      color:#fff;
+      font-size:13px;
+
+    h2{
+      margin:10px 0 4px 0;
+      font-size:15px;
+      letter-spacing:.2px;
+      color:var(--ink);
+    }
+    .sub{
+      margin:0 0 10px 0;
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .section{margin:6px 0;}
+    .bC{background:#b45f06;}  /* Connect */
+    .bL{background:#3c7a2a;}  /* Learn */
+    }
+    .b2{background:#2b8a6e;}
+    .b5{background:#2f6fb0;}
+    .b10{background:#8a4bd6;}
+    .choice h3{
+      margin:0;
+      font-size:14px;
+    }
+    .choice p{
+      margin:4px 0 0 0;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.35;
+    }
+    .choice.selected{
+      outline:2px solid rgba(31,107,90,.25);
+      border-color:rgba(31,107,90,.35);
+      background:#fff;
+    }
+    form{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    label{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin:10px 0 6px;
+    }
+    input[type="text"], textarea, select{
+      width:100%;
+      border:1px solid #ded6c6;
+      background:#fff;
+      border-radius:12px;
+      padding:10px 10px;
+      font-size:14px;
+      outline:none;
+    }
+    textarea{min-height:84px; resize:vertical}
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .note{
+      margin-top:10px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    button{
+      border:0;
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:14px;
+      cursor:pointer;
+    }
+    .primary{
+      background:var(--accent);
+      color:#fff;
+      font-weight:700;
+    }
+    .secondary{
+      background:#efe9db;
+      color:var(--ink);
+    }
+    .tiny{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    .ok{
+      display:none;
+      margin-top:12px;
+      border:1px solid rgba(31,107,90,.3);
+      background:rgba(31,107,90,.06);
+      border-radius:14px;
+      padding:12px;
+    }
+    .ok h4{
+      margin:0 0 6px 0;
+      font-size:14px;
+    }
+    .ok p{
+      margin:0;
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .preview{
+      display:none;
+      margin-top:10px;
+      border:1px dashed #d8cfbe;
+      border-radius:14px;
+      padding:10px;
+    }
+    .preview img{
+      max-width:100%;
+      border-radius:10px;
+      display:block;
+
+    .upload-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:2px;
+    }
+    /* Hide the browser-native file input (language-dependent button) */
+        .upload-btn{
+      display:inline-block;
+      text-decoration:none;
+      line-height:1;
+      user-select:none;
+    }
+
+    .file-name{
+      font-size:12.5px;
+      color:var(--muted);
+    }
+    }
+    
+    .status-card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px 14px;
+      margin:10px 0 14px;
+    }
+    .status-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .status-title{
+      font-weight:800;
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+    .status-sub{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .pill{
+      background:#efe9db;
+      color:var(--ink);
+      border-radius:999px;
+      padding:6px 10px;
+      font-weight:800;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .bar{
+      height:10px;
+      background:#efe9db;
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid #e5ddcd;
+    }
+    .bar-fill{
+      height:100%;
+      background:var(--accent);
+      width:0%;
+    }
+    .bar-note{
+      margin-top:8px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .reward{
+      display:none;
+      margin-top:12px;
+      border:1px solid rgba(31,107,90,.3);
+      background:rgba(31,107,90,.06);
+      border-radius:16px;
+      padding:12px;
+    }
+    .reward h4{
+      margin:0 0 6px 0;
+      font-size:14px;
+    }
+    .reward p{
+      margin:0 0 10px 0;
+      font-size:12.5px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+    .reward-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      display:none;
+      z-index:9999;
+    }
+    .confetti i{
+      position:absolute;
+      top:-10px;
+      width:8px;
+      height:14px;
+      opacity:.9;
+      transform:rotate(0deg);
+      animation:fall 1.2s linear forwards;
+    }
+    @keyframes fall{
+      to{ transform:translateY(110vh) rotate(260deg); opacity:0.95; }
+    }
+
+    footer{
+      max-width:560px;
+      margin:0 auto;
+      padding:0 16px 18px;
+      color:var(--muted);
+      font-size:11.5px;
+    }
+    @media (max-width:420px){
+      .row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Garnethill Park Care Loop</h1>
+    <p>Quick Care Action (Micro-site A: Noticeboard Node)</p>
+  </header>
+
+  <main>
+    <p class="lead">
+      Choose an option below: quick solo actions, connect with others, or learn the park. Submit a short note (and optional photo) to support visible updates and shared care.
+    </p>
+
+    <div class="status-card" aria-label="Your progress">
+      <div class="status-top">
+        <div>
+          <div class="status-title">Your Care Loop</div>
+          <div class="status-sub" id="streakText">Streak: 0 days</div>
+        </div>
+        <div class="pill" id="pointsPill">0 pts</div>
+      </div>
+      <div class="bar">
+        <div class="bar-fill" id="barFill" style="width:0%"></div>
+      </div>
+      <div class="bar-note" id="barNote">Pick an action to begin.</div>
+    </div>
+
+
+    
+    <section class="section">
+      <h2>1) Quick solo actions</h2>
+      <p class="sub">Pick a 2 / 5 / 10 minute action you can do right now.</p>
+      <div class="grid" aria-label="Quick solo actions">
+        <div class="choice" data-kind="solo" data-minutes="2" data-action="Report 1 issue (photo optional)">
+          <div class="badge b2">2 min</div>
+          <div>
+            <h3>Report 1 issue</h3>
+            <p>Flag something you noticed (e.g., litter, damage, unclear info).</p>
+          </div>
+        </div>
+
+        <div class="choice" data-kind="solo" data-minutes="5" data-action="Quick tidy (pick up ~5 items)">
+          <div class="badge b5">5 min</div>
+          <div>
+            <h3>Quick tidy</h3>
+            <p>Small clean-up around the node (e.g., pick up ~5 pieces of litter).</p>
+          </div>
+        </div>
+
+        <div class="choice" data-kind="solo" data-minutes="10" data-action="Small task (with a friend if possible)">
+          <div class="badge b10">10 min</div>
+          <div>
+            <h3>Small task</h3>
+            <p>Do a slightly bigger helpful action and record the result (before/after if you can).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section class="section">
+      <h2>2) Connect with others</h2>
+      <p class="sub">Turn care into a shared moment in the park.</p>
+      <div class="grid" aria-label="Connect with others">
+        <div class="choice" data-kind="connect" data-minutes="" data-action="Invite someone to join a quick park action">
+          <div class="badge bC">Invite</div>
+          <div>
+            <h3>Invite someone</h3>
+            <p>Bring a friend to do a 5–10 minute action together.</p>
+          </div>
+        </div>
+
+        <div class="choice" data-kind="connect" data-minutes="" data-action="Join a small park action (if one is planned)">
+          <div class="badge bC">Join</div>
+          <div>
+            <h3>Join a small action</h3>
+            <p>Join an informal clean-up / care moment when you’re nearby.</p>
+          </div>
+        </div>
+
+        <div class="choice" data-kind="connect" data-minutes="" data-action="Suggest a small park day (e.g., planting day)">
+          <div class="badge bC">Suggest</div>
+          <div>
+            <h3>Suggest a park day</h3>
+            <p>Propose a small community day (e.g., planting, tidying, learning walk).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <section class="section">
+      <h2>3) Learn the park</h2>
+      <p class="sub">Notice nature in the park and share one small observation.</p>
+      <div class="grid" aria-label="Learn the park">
+        <div class="choice" data-kind="learn" data-minutes="" data-action="Share one plant you noticed">
+          <div class="badge bL">Plant</div>
+          <div>
+            <h3>What plants are here?</h3>
+            <p>Share a plant you noticed (photo optional).</p>
+          </div>
+        </div>
+
+        <div class="choice" data-kind="learn" data-minutes="" data-action="Share one bird/insect you noticed">
+          <div class="badge bL">Wildlife</div>
+          <div>
+            <h3>Birds / insects</h3>
+            <p>Share a bird or insect observation (photo optional).</p>
+          </div>
+        </div>
+
+        <div class="choice" data-kind="learn" data-minutes="" data-action="Share a ‘nature moment’ (sound, light, season)">
+          <div class="badge bL">Moment</div>
+          <div>
+            <h3>Nature moment</h3>
+            <p>Share a short note about weather, sound, or season you noticed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <form id="careForm">
+      <div class="row">
+        <div>
+          <label for="location">Location</label>
+          <select id="location" name="location">
+            <option selected>Micro-site A: Noticeboard Node</option>
+            <option>Garnethill Park — Entrance</option>
+            <option>Garnethill Park — Path</option>
+            <option>Garnethill Park — Bench area</option>
+          </select>
+        </div>
+        <div>
+          <label for="minutes">Time chosen</label>
+          <input id="minutes" name="minutes" type="text" value="Not selected yet" readonly />
+        </div>
+      </div>
+
+      <label for="action">Action</label>
+      <input id="action" name="action" type="text" placeholder="Select an option above..." readonly />
+
+      <label for="note">Optional note (what you noticed / did)</label>
+      <textarea id="note" name="note" placeholder="Example: Picked up litter near the bench; noticed graffiti on the board."></textarea>
+
+      <label>Optional photo (stays on your device in this prototype)</label>
+<input id="photo" name="photo" type="file" accept="image/*" style="display:none" />
+<div class="upload-row">
+  <button class="secondary" type="button" id="photoBtn">Add photo</button>
+  <span class="file-name" id="fileName">No file selected</span>
+</div>
+
+<div class="preview" id="previewBox">
+ id="previewBox">
+ id="previewBox">
+        <img id="previewImg" alt="Selected photo preview" />
+      </div>
+
+      <p class="note">
+        Safety: please only take safe actions and do not damage facilities. If something needs permission or repair, report it here.
+      </p>
+
+      <div class="actions">
+        <button class="primary" type="submit">Submit</button>
+        <button class="secondary" type="button" id="copyBtn" disabled>Copy summary</button>
+        <button class="secondary tiny" type="button" id="downloadBtn" disabled>Download record</button>
+      </div>
+
+      <div class="ok" id="okBox" role="status" aria-live="polite">
+        <h4>Thank you!</h4>
+        <p>Your submission has been recorded for the monthly update (prototype). You can copy or download your record.</p>
+      
+      <div class="reward" id="rewardBox" role="status" aria-live="polite">
+        <h4 id="rewardTitle">Nice work!</h4>
+        <p id="rewardText">You completed a small action. Here’s a suggested next step to keep the loop going.</p>
+        <div class="reward-actions">
+          <button class="secondary" type="button" id="nextStepBtn">Get a next step</button>
+          <button class="secondary" type="button" id="shareBtn">Copy to share</button>
+          <button class="secondary" type="button" id="icsBtn">Add reminder (.ics)</button>
+        </div>
+      </div>
+
+      <div class="confetti" id="confetti"></div>
+</div>
+    </form>
+  </main>
+
+  <footer>
+    Prototype page for course submission. No data is sent to a server in this file version.
+  </footer>
+
+  <script>
+    const choices = document.querySelectorAll('.choice');
+    const minutesEl = document.getElementById('minutes');
+    const actionEl = document.getElementById('action');
+    const form = document.getElementById('careForm');
+    const okBox = document.getElementById('okBox');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    const photoInput = document.getElementById('photo');
+    const previewBox = document.getElementById('previewBox');
+    const previewImg = document.getElementById('previewImg');
+
+
+    const photoBtn = document.getElementById('photoBtn');
+    const fileNameEl = document.getElementById('fileName');
+
+    photoBtn.addEventListener('click', () => {
+      photoInput.click();
+    });
+
+
+    let lastRecordText = '';
+
+    function selectChoice(choice){
+      choices.forEach(c => c.classList.remove('selected'));
+      choice.classList.add('selected');
+
+      const mins = choice.dataset.minutes || '';
+      const act = choice.dataset.action || '';
+      const kind = choice.dataset.kind || 'solo';
+
+      minutesEl.value = mins ? `${mins} min` : '—';
+      actionEl.value = act;
+
+      const noteBox = document.getElementById('note');
+      if(kind === 'connect'){
+        if(!noteBox.value.trim()){
+          noteBox.value = 'Who would you invite / when might it happen? (optional)';
+        }
+      }else if(kind === 'learn'){
+        if(!noteBox.value.trim()){
+          noteBox.value = 'What did you notice in the park? (optional)';
+        }
+      }
+    }
+
+    choices.forEach(choice => {
+      choice.addEventListener('click', () => selectChoice(choice));
+    });
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      fileNameEl.textContent = file ? file.name : 'No file selected';
+      if(!file){ previewBox.style.display='none'; fileNameEl.textContent = 'No file selected'; return; }
+      const url = URL.createObjectURL(file);
+      previewImg.src = url;
+      previewBox.style.display='block';
+    });
+
+    function buildRecord(){
+      const now = new Date();
+      const location = document.getElementById('location').value;
+      const minutes = minutesEl.value;
+      const action = actionEl.value;
+      const note = document.getElementById('note').value.trim();
+
+      const lines = [
+        'Garnethill Park Care Loop — Record',
+        `Timestamp: ${now.toISOString()}`,
+        `Location: ${location}`,
+        `Time chosen: ${minutes}`,
+        `Action: ${action || '(not selected)'}`,
+        `Note: ${note || '(none)'}`
+      ];
+      return lines.join('\n');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      lastRecordText = buildRecord();
+
+      okBox.style.display = 'block';
+      copyBtn.disabled = false;
+      downloadBtn.disabled = false;
+
+      // reward & next step
+      const kind = getSelectedKind();
+      const {add} = awardPoints(kind);
+      const step = getRandomNextStep(kind);
+      rewardTitle.textContent = `Nice work! +${add} pts`;
+      rewardText.textContent = step;
+      rewardBox.style.display = 'block';
+
+      makeConfetti();
+
+      okBox.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if(!lastRecordText) return;
+      try{
+        await navigator.clipboard.writeText(lastRecordText);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy summary', 1200);
+      }catch(err){
+        alert('Copy failed in this browser. You can still download the record.');
+      }
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if(!lastRecordText) return;
+      const blob = new Blob([lastRecordText], {type:'text/plain;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'care-loop-record.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  
+    // --- Lightweight rewards (local-only prototype) ---
+    const rewardBox = document.getElementById('rewardBox');
+    const rewardTitle = document.getElementById('rewardTitle');
+    const rewardText = document.getElementById('rewardText');
+    const nextStepBtn = document.getElementById('nextStepBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const icsBtn = document.getElementById('icsBtn');
+
+    const barFill = document.getElementById('barFill');
+    const barNote = document.getElementById('barNote');
+    const pointsPill = document.getElementById('pointsPill');
+    const streakText = document.getElementById('streakText');
+    const confetti = document.getElementById('confetti');
+
+    function todayKey(){
+      const d = new Date();
+      return d.toISOString().slice(0,10);
+    }
+
+    function loadProgress(){
+      const pts = parseInt(localStorage.getItem('careLoopPoints') || '0', 10);
+      const last = localStorage.getItem('careLoopLastDate') || '';
+      const streak = parseInt(localStorage.getItem('careLoopStreak') || '0', 10);
+      pointsPill.textContent = `${pts} pts`;
+      streakText.textContent = `Streak: ${streak} day${streak===1?'':'s'}`;
+      // progress bar is just a friendly visual (0–100) based on points in this prototype
+      const pct = Math.min(100, Math.round((pts / 30) * 100));
+      barFill.style.width = `${pct}%`;
+      barNote.textContent = pts === 0 ? 'Pick an action to begin.' : 'Keep going — small actions add up.';
+    }
+
+    function awardPoints(kind){
+      // simple scoring
+      let add = 2;
+      if(kind === 'solo'){
+        const mins = minutesEl.value;
+        add = mins.startsWith('10') ? 6 : mins.startsWith('5') ? 4 : 2;
+      }else if(kind === 'connect'){
+        add = 5;
+      }else if(kind === 'learn'){
+        add = 3;
+      }
+      const pts = parseInt(localStorage.getItem('careLoopPoints') || '0', 10) + add;
+      localStorage.setItem('careLoopPoints', String(pts));
+
+      // streak logic (daily)
+      const t = todayKey();
+      const last = localStorage.getItem('careLoopLastDate') || '';
+      let streak = parseInt(localStorage.getItem('careLoopStreak') || '0', 10);
+
+      if(last !== t){
+        // naive streak: if last was yesterday, streak+1 else reset to 1
+        const lastDate = last ? new Date(last + 'T00:00:00') : null;
+        const todayDate = new Date(t + 'T00:00:00');
+        const diffDays = lastDate ? Math.round((todayDate - lastDate) / (1000*60*60*24)) : null;
+        if(diffDays === 1){
+          streak += 1;
+        }else{
+          streak = 1;
+        }
+        localStorage.setItem('careLoopLastDate', t);
+        localStorage.setItem('careLoopStreak', String(streak));
+      }
+      loadProgress();
+      return {add, pts};
+    }
+
+    function makeConfetti(){
+      confetti.innerHTML = '';
+      const colors = ['#1f6b5a','#2f6fb0','#8a4bd6','#b45f06','#3c7a2a'];
+      for(let i=0;i<42;i++){
+        const el = document.createElement('i');
+        const left = Math.random()*100;
+        const delay = Math.random()*0.15;
+        const dur = 0.9 + Math.random()*0.6;
+        el.style.left = left + 'vw';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.animationDelay = delay + 's';
+        el.style.animationDuration = dur + 's';
+        confetti.appendChild(el);
+      }
+      confetti.style.display = 'block';
+      setTimeout(() => confetti.style.display = 'none', 1400);
+    }
+
+    const NEXT_STEPS = {
+      solo: [
+        'Next: check the update panel this week and see what changed.',
+        'Next: invite a friend to do a 5-minute action with you.',
+        'Next: take a “before” photo now and an “after” photo next visit.'
+      ],
+      connect: [
+        'Next: pick a time (this week) and send one invite.',
+        'Next: post your suggested park day theme (planting / tidy / learning walk).',
+        'Next: share a clear meeting point: “noticeboard node”.'
+      ],
+      learn: [
+        'Next: share one more observation next visit (plant / bird / insect).',
+        'Next: compare seasons: what changed since last week?',
+        'Next: if you are unsure, take a photo and ask a friend or use a field guide.'
+      ]
+    };
+
+    function getSelectedKind(){
+      const selected = document.querySelector('.choice.selected');
+      return selected ? (selected.dataset.kind || 'solo') : 'solo';
+    }
+
+    function getRandomNextStep(kind){
+      const list = NEXT_STEPS[kind] || NEXT_STEPS.solo;
+      return list[Math.floor(Math.random()*list.length)];
+    }
+
+    function makeShareText(nextStep){
+      const location = document.getElementById('location').value;
+      const action = actionEl.value || '(action)';
+      const minutes = minutesEl.value;
+      return `Garnethill Park Care Loop\nLocation: ${location}\nAction: ${action}\nTime: ${minutes}\n${nextStep}`;
+    }
+
+    function downloadICS(){
+      // simple reminder for 7 days later at 10:00 (local time)
+      const now = new Date();
+      const d = new Date(now.getTime() + 7*24*60*60*1000);
+      d.setHours(10,0,0,0);
+
+      function pad(n){ return String(n).padStart(2,'0'); }
+      const dt = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const uid = `care-loop-${Date.now()}@prototype`;
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Care Loop//Prototype//EN',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${now.toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,
+        `DTSTART:${dt}`,
+        'DURATION:PT15M',
+        'SUMMARY:Garnethill Park Care Loop — small action',
+        'DESCRIPTION:Do a quick care action at the noticeboard node.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], {type:'text/calendar;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'care-loop-reminder.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    nextStepBtn.addEventListener('click', () => {
+      const kind = getSelectedKind();
+      const step = getRandomNextStep(kind);
+      rewardText.textContent = step;
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      const kind = getSelectedKind();
+      const step = rewardText.textContent || getRandomNextStep(kind);
+      const text = makeShareText(step);
+      try{
+        await navigator.clipboard.writeText(text);
+        shareBtn.textContent = 'Copied!';
+        setTimeout(() => shareBtn.textContent = 'Copy to share', 1200);
+      }catch(e){
+        alert('Copy failed in this browser.');
+      }
+    });
+
+    icsBtn.addEventListener('click', () => downloadICS());
+
+    // initialize
+    loadProgress();
+
+</script>
+</body>
+</html>
